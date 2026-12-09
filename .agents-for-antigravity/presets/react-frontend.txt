@@ -1,0 +1,29 @@
+# Preset khusus frontend React SPA / Web UI
+# Core workflow (Superpowers + Karpathy)
+using-superpowers
+brainstorming
+writing-plans
+executing-plans
+subagent-driven-development
+dispatching-parallel-agents
+test-driven-development
+systematic-debugging
+verification-before-completion
+requesting-code-review
+receiving-code-review
+using-git-worktrees
+finishing-a-development-branch
+karpathy-guidelines
+
+# Frontend & UI/UX
+frontend-ui-engineering
+accessibility-engineering
+ui-ux-pro-max
+design-system
+ui-styling
+react-state-management
+react-modernization
+tailwind-design-system
+typescript-pro
+javascript-testing-patterns
+e2e-testing-patterns

@@ -1,0 +1,29 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.tsx';
+@source '../**/*.ts';
+
+@theme {
+    --font-sans: 'Fira Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: 'Fira Code', ui-monospace, SFMono-Regular, monospace;
+    --color-primary: #0369a1;
+    --color-secondary: #0ea5e9;
+    --color-accent: #16a34a;
+    --color-bg-canvas: #f0f9ff;
+    --color-ink: #0c4a6e;
+    --color-muted-surface: #e7eff5;
+    --color-border-sky: #bae6fd;
+}
+
+@media print {
+    body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+    }
+    .no-print {
+        display: none !important;
+    }
+}

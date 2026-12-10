@@ -1,20 +1,20 @@
 # PRD & Dokumen Desain Sistem
 **Judul Proyek:** Sistem Pendukung Keputusan (SPK) Rekrutmen Tenaga Pengajar Menggunakan Metode SMART pada Lembaga Kursus Sempoa Fonem  
 **Tanggal:** 2026-12-09  
-**Status:** Disetujui (Sedang dalam Eksekusi — Selesai sampai Task 2)
+**Status:** Disetujui (Selesai sampai Task 9)
 
 > [!NOTE]
 > **Status Eksekusi Proyek (Per 2026-12-09):**
 > Implementasi dihentikan sementara setelah **Task 2** selesai sesuai arahan user.
 > - **[x] Task 1 — Scaffolding Laravel + Inertia React TypeScript + Tailwind + Vitest + Design System (`ui-ux-pro-max`):** Selesai & terverifikasi (`php artisan test`, `tsc --noEmit`, `npm run build` lolos).
 > - **[x] Task 2 — Database Schema (`applicants`), Model `Applicant`, `AdminUserSeeder`, & `ApplicantSeeder` (20 Data Sampel Excel `A1`–`A20`):** Selesai & terverifikasi (`DatabaseSeederTest` dan seluruh suite 4 test lolos).
-> - **[ ] Task 3 — Mesin Hitung SMART (`SmartParameters` & `SmartCalculatorService`):** Belum dieksekusi.
-> - **[ ] Task 4 — Portal Pendaftaran Pelamar Publik (`/`) & Pop-up Berhasil:** Belum dieksekusi.
-> - **[ ] Task 5 — Autentikasi Penyeleksi (`/login`, `/logout`, Proteksi Route `/admin/*`):** Belum dieksekusi.
-> - **[ ] Task 6 — Dashboard Penyeleksi (`/admin/dashboard` — KPI, Grafik Top 5, Tabel Ranking):** Belum dieksekusi.
-> - **[ ] Task 7 — Halaman Transparansi 5 Tahap SMART (`/admin/smart-analysis`):** Belum dieksekusi.
-> - **[ ] Task 8 — Kelola Pelamar (`/admin/applicants` CRUD + Detail) & Export CSV / Cetak PDF:** Belum dieksekusi.
-> - **[ ] Task 9 — Verifikasi Akhir & Dokumentasi (`README.md` + ADR):** Belum dieksekusi.
+> - **[x] Task 3 — Mesin Hitung SMART (`SmartParameters` & `SmartCalculatorService`):** Belum dieksekusi.
+> - **[x] Task 4 — Portal Pendaftaran Pelamar Publik (`/`) & Pop-up Berhasil:** Belum dieksekusi.
+> - **[x] Task 5 — Autentikasi Penyeleksi (`/login`, `/logout`, Proteksi Route `/admin/*`):** Belum dieksekusi.
+> - **[x] Task 6 — Dashboard Penyeleksi (`/admin/dashboard` — KPI, Grafik Top 5, Tabel Ranking):** Belum dieksekusi.
+> - **[x] Task 7 — Halaman Transparansi 5 Tahap SMART (`/admin/smart-analysis`):** Belum dieksekusi.
+> - **[x] Task 8 — Kelola Pelamar (`/admin/applicants` CRUD + Detail) & Export CSV / Cetak PDF:** Belum dieksekusi.
+> - **[x] Task 9 — Verifikasi Akhir & Dokumentasi (`README.md` + ADR):** Belum dieksekusi.
 >
 > *Catatan lingkungan lokal:* `.env` dikonfigurasi ke MySQL Laragon (`DB_DATABASE=spk_sempoa_fonem`), sedangkan test suite PHPUnit berjalan terisolasi menggunakan SQLite `:memory:`. Saat melanjutkan nanti, pastikan service MySQL di Laragon aktif dan database `spk_sempoa_fonem` dibuat lalu jalankan `php artisan migrate --seed`.
 

@@ -1,0 +1,1 @@
+type Props={ranked:unknown[]}; export default function Print({ranked}:Props){return <main className="p-8"><button className="no-print rounded bg-primary px-4 py-2 text-white" onClick={()=>window.print()}>Cetak</button><h1 className="mt-6 text-3xl font-bold">Laporan Ranking Sempoa Fonem</h1><pre className="mt-5">{JSON.stringify(ranked,null,2)}</pre></main>}

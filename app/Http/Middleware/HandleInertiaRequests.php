@@ -37,7 +37,9 @@ class HandleInertiaRequests extends Middleware
     {
         return [
             ...parent::share($request),
-            //
+            'flash' => [
+                'submission_success' => fn () => $request->session()->get('submission_success'),
+            ],
         ];
     }
 }

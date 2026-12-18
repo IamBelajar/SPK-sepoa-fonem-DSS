@@ -29,3 +29,19 @@
         display: none !important;
     }
 }
+
+/* Gerak sederhana halaman publik: popup sukses dan kartu form. */
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pop { from { opacity: 0; transform: translateY(16px) scale(0.94); } to { opacity: 1; transform: none; } }
+@keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes check { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+@utility animate-fade { animation: fade 0.2s ease-out both; }
+@utility animate-pop { animation: pop 0.35s cubic-bezier(0.34, 1.4, 0.64, 1) both; }
+@utility animate-rise { animation: rise 0.4s ease-out both; }
+@utility animate-check { stroke-dasharray: 1; stroke-dashoffset: 1; animation: check 0.45s ease-out 0.3s forwards; }
+
+@media (prefers-reduced-motion: reduce) {
+    .animate-fade, .animate-pop, .animate-rise { animation: none; }
+    .animate-check { animation: none; stroke-dashoffset: 0; }
+}

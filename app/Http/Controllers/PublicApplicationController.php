@@ -14,11 +14,18 @@ use Inertia\Response;
 
 class PublicApplicationController extends Controller
 {
+    /** Landing page: only says whether registration is open. */
     public function create(): Response
+    {
+        return Inertia::render('Public/Apply', ['period' => Period::active()?->only(['id', 'name'])]);
+    }
+
+    /** The form page: the open period and its criteria. */
+    public function form(): Response
     {
         $period = Period::active();
 
-        return Inertia::render('Public/Apply', [
+        return Inertia::render('Public/Daftar', [
             'period' => $period?->only(['id', 'name']),
             'criteria' => $period?->criteria ?? [],
         ]);

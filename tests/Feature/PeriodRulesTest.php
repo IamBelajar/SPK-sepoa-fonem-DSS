@@ -98,6 +98,6 @@ class PeriodRulesTest extends TestCase
 
         $this->assertSame($period->id, Period::active()->id);
         $this->assertSame(1, Period::query()->where('is_active', true)->count());
-        $this->get('/')->assertInertia(fn ($page) => $page->where('period.name', 'Rekrutmen Januari 2027')->has('criteria', 2));
+        $this->get('/daftar')->assertInertia(fn ($page) => $page->where('period.name', 'Rekrutmen Januari 2027')->has('criteria', 2));
     }
 }

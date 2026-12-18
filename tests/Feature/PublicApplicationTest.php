@@ -20,10 +20,18 @@ class PublicApplicationTest extends TestCase
         ];
     }
 
-    public function test_public_apply_page_shares_active_period_criteria(): void
+    public function test_landing_page_only_shows_the_open_period(): void
     {
         $this->seed(DatabaseSeeder::class);
         $this->get('/')->assertOk()->assertInertia(fn ($page) => $page->component('Public/Apply')
+            ->where('period.name', 'Rekrutmen Desember 2026')
+            ->missing('criteria'));
+    }
+
+    public function test_form_page_shares_active_period_criteria(): void
+    {
+        $this->seed(DatabaseSeeder::class);
+        $this->get('/daftar')->assertOk()->assertInertia(fn ($page) => $page->component('Public/Daftar')
             ->where('period.name', 'Rekrutmen Desember 2026')
             ->has('criteria', 5)
             ->has('criteria.1.scales', 19));
@@ -112,7 +120,7 @@ class PublicApplicationTest extends TestCase
         $this->seed(DatabaseSeeder::class);
         Period::query()->update(['is_active' => false]);
 
-        $this->get('/')->assertInertia(fn ($page) => $page->where('period', null)->has('criteria', 0));
+        $this->get('/daftar')->assertInertia(fn ($page) => $page->where('period', null)->has('criteria', 0));
         $this->post('/applicants', $this->validPayload())->assertForbidden();
         $this->assertDatabaseMissing('applicants', ['code' => 'A21']);
     }

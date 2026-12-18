@@ -5,6 +5,7 @@ use App\Http\Controllers\PublicApplicationController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [PublicApplicationController::class, 'create']);
+Route::get('/daftar', [PublicApplicationController::class, 'form']);
 Route::post('/applicants', [PublicApplicationController::class, 'store'])->middleware('throttle:10,1');
 // Limited so the form cannot be used to guess many emails quickly.
 Route::get('/applicants/lookup', [PublicApplicationController::class, 'lookup'])->middleware('throttle:20,1');

@@ -3,12 +3,20 @@
 namespace Database\Seeders;
 
 use App\Models\Applicant;
+use App\Models\Period;
+use App\Services\Smart\SmartParameters;
 use Illuminate\Database\Seeder;
 
 class ApplicantSeeder extends Seeder
 {
     public function run(): void
     {
+        // firstOrCreate: re-seeding must not re-activate this period or overwrite its rules.
+        $period = Period::query()->firstOrCreate(
+            ['name' => 'Rekrutmen Desember 2026'],
+            ['is_active' => true, 'criteria' => SmartParameters::excelCriteria(), 'threshold_high' => SmartParameters::THRESHOLD_HIGH, 'threshold_mid' => SmartParameters::THRESHOLD_MID],
+        );
+
         $rows = [
             ['A1', 'Fika Nuraini', 'fika.nuraini@example.test', '081210000001', 1.5, 'S1 PGSD', 24, 2, 4],
             ['A2', 'Wahyu Hidayat', 'wahyu.hidayat@example.test', '081210000002', 0.5, 'S1 Manajemen', 23, 1, 3],
@@ -33,18 +41,10 @@ class ApplicantSeeder extends Seeder
         ];
 
         foreach ($rows as [$code, $name, $email, $phone, $exp, $edu, $age, $certs, $days]) {
-            Applicant::query()->updateOrCreate(
-                ['code' => $code],
-                [
-                    'name' => $name,
-                    'email' => $email,
-                    'phone' => $phone,
-                    'teaching_experience_years' => $exp,
-                    'education_level' => $edu,
-                    'age' => $age,
-                    'certificate_count' => $certs,
-                    'schedule_days_per_week' => $days,
-                ]
+            $applicant = Applicant::query()->updateOrCreate(['code' => $code], ['name' => $name, 'email' => $email, 'phone' => $phone]);
+            $applicant->applications()->updateOrCreate(
+                ['period_id' => $period->id],
+                ['criteria_values' => ['C1' => $exp, 'C2' => $edu, 'C3' => $age, 'C4' => $certs, 'C5' => $days]],
             );
         }
     }

@@ -14,7 +14,7 @@ class AdminUserSeeder extends Seeder
             ['email' => 'admin@sempoafonem.test'],
             [
                 'name' => 'Tim Penyeleksi Sempoa Fonem',
-                'password' => Hash::make('password'),
+                'password' => Hash::make((string) config('app.admin_seed_password', 'password')),
             ]
         );
     }

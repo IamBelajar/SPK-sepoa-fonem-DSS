@@ -47,3 +47,29 @@ npx vitest run
 npx tsc --noEmit
 npm run build
 ```
+
+## Struktur Folder Utama
+
+```text
+app/
+├── Http/Controllers/      # PublicApplicationController, Auth, dan Admin/*
+├── Http/Requests/         # StoreApplicationRequest (validasi dinamis per periode)
+├── Models/                # Applicant (identitas), Application (lamaran), Period, User
+└── Services/Smart/        # SmartCalculatorService & SmartParameters (mesin hitung SMART)
+database/
+├── migrations/            # Skema users, periods, applicants, applications
+└── seeders/               # AdminUserSeeder & ApplicantSeeder (20 sampel Excel)
+docs/
+├── adr/                   # Catatan keputusan arsitektur (ADR)
+├── design-system/         # MASTER.md (token warna & tipografi)
+└── superpowers/           # PRD/spesifikasi & rencana implementasi
+lang/id/                   # Pesan validasi bahasa Indonesia
+resources/js/
+├── Components/            # Komponen UI reusable (tabel, chart, modal, editor aturan)
+├── Layouts/               # AdminLayout
+├── Pages/                 # Halaman Public/Apply, Auth/Login, dan Admin/*
+├── __tests__/             # Unit/component test frontend (Vitest)
+└── types/                 # Kontrak tipe TypeScript (smart.ts)
+routes/web.php             # Daftar route publik, auth, dan admin
+tests/                     # Unit & Feature test backend (PHPUnit)
+```

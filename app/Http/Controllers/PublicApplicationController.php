@@ -2,21 +2,42 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\StoreApplicantRequest;
+use App\Http\Requests\StoreApplicationRequest;
 use App\Models\Applicant;
-use App\Services\Smart\SmartParameters;
+use App\Models\Application;
+use App\Models\Period;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
 
 class PublicApplicationController extends Controller
 {
-    public function create(): Response { return Inertia::render('Public/Apply', ['educationOptions' => array_keys(SmartParameters::EDUCATION_SCORES)]); }
-    public function store(StoreApplicantRequest $request): RedirectResponse
+    public function create(): Response
     {
-        $data = $request->validated();
-        $data['code'] = Applicant::generateNextCode();
-        Applicant::create($data);
-        return redirect('/')->with('submission_success', ['code' => $data['code'], 'name' => $data['name']]);
+        $period = Period::active();
+
+        return Inertia::render('Public/Apply', [
+            'period' => $period?->only(['id', 'name']),
+            'criteria' => $period?->criteria ?? [],
+        ]);
+    }
+
+    /** Returning applicant: fill the name and hint the old phone (masked). Answers only while registration is open. */
+    public function lookup(Request $request): JsonResponse
+    {
+        $applicant = Period::active()
+            ? Applicant::query()->where('email', Applicant::normalizeEmail((string) $request->query('email')))->first()
+            : null;
+
+        return response()->json($applicant ? ['found' => true, 'name' => $applicant->name, 'phone_hint' => $applicant->maskedPhone()] : ['found' => false]);
+    }
+
+    public function store(StoreApplicationRequest $request): RedirectResponse
+    {
+        $application = Application::submit($request->identity(), $request->period(), $request->criteriaValues());
+
+        return redirect('/')->with('submission_success', ['code' => $application->applicant->code, 'name' => $application->applicant->name]);
     }
 }

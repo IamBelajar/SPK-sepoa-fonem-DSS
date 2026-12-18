@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Models\Period;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
 
@@ -37,6 +38,7 @@ class HandleInertiaRequests extends Middleware
     {
         return [
             ...parent::share($request),
+            'periods' => fn () => $request->user() ? Period::query()->orderByDesc('id')->get(['id', 'name', 'is_active']) : [],
             'flash' => [
                 'submission_success' => fn () => $request->session()->get('submission_success'),
             ],

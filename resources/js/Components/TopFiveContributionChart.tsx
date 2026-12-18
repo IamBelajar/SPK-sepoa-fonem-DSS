@@ -1,3 +1,21 @@
 import { Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
-import { SmartRow } from '../types/smart';
-export default function TopFiveContributionChart({ rows }: { rows: SmartRow[] }) { const data = rows.slice(0, 5).map(row => ({ name: row.applicant.code, C1: row.weighted_utilities.C1, C2: row.weighted_utilities.C2, C3: row.weighted_utilities.C3, C4: row.weighted_utilities.C4, C5: row.weighted_utilities.C5 })); return <div className="h-80 rounded-xl bg-white p-5 shadow-sm"><h2 className="mb-4 text-lg font-semibold">Kontribusi Top 5</h2><ResponsiveContainer width="100%" height="90%"><BarChart data={data}><CartesianGrid strokeDasharray="3 3"/><XAxis dataKey="name"/><YAxis tickFormatter={value => Number(value).toFixed(2)}/><Tooltip formatter={value => Number(value).toFixed(4)}/><Legend/><Bar dataKey="C1" stackId="a" fill="#0369A1"/><Bar dataKey="C2" stackId="a" fill="#0EA5E9"/><Bar dataKey="C3" stackId="a" fill="#16A34A"/><Bar dataKey="C4" stackId="a" fill="#F59E0B"/><Bar dataKey="C5" stackId="a" fill="#7C3AED"/></BarChart></ResponsiveContainer></div>; }
+import { Criterion, SmartRow } from '../types/smart';
+
+const colors = ['#0369A1', '#0EA5E9', '#16A34A', '#F59E0B', '#7C3AED', '#DB2777', '#0D9488', '#EA580C'];
+
+export default function TopFiveContributionChart({ rows, criteria }: { rows: SmartRow[]; criteria: Criterion[] }) {
+    const data = rows.slice(0, 5).map(row => ({ name: row.applicant.code, ...row.weighted_utilities }));
+    return <div className="h-80 rounded-xl bg-white p-5 shadow-sm">
+        <h2 className="mb-4 text-lg font-semibold">Kontribusi Top 5</h2>
+        <ResponsiveContainer width="100%" height="90%">
+            <BarChart data={data}>
+                <CartesianGrid strokeDasharray="3 3"/>
+                <XAxis dataKey="name"/>
+                <YAxis tickFormatter={value => Number(value).toFixed(2)}/>
+                <Tooltip formatter={value => Number(value).toFixed(4)}/>
+                <Legend/>
+                {criteria.map((criterion, index) => <Bar key={criterion.code} dataKey={criterion.code} stackId="a" fill={colors[index % colors.length]}/>)}
+            </BarChart>
+        </ResponsiveContainer>
+    </div>;
+}

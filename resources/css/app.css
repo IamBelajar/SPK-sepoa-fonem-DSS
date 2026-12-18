@@ -8,6 +8,8 @@
 
 @theme {
     --font-sans: 'Fira Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-heading: 'EB Garamond', Georgia, 'Times New Roman', serif;
+    --font-body: 'Lato', ui-sans-serif, system-ui, sans-serif;
     --font-mono: 'Fira Code', ui-monospace, SFMono-Regular, monospace;
     --color-primary: #0369a1;
     --color-secondary: #0ea5e9;
